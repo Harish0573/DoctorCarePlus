@@ -37,13 +37,20 @@ export default function AdminDashboard() {
     user,
     authReady,
     signInWithGoogle,
+    signInWithEmailPass,
+    resendVerificationEmail,
     logout,
     sendNotification,
     refreshDirectory,
     showToast,
   } = useUser();
 
-  const isAdmin = Boolean(user?.emailVerified && user?.email === ADMIN_EMAIL);
+  const isAdmin = Boolean(
+    user?.emailVerified && user?.email?.toLowerCase() === ADMIN_EMAIL
+  );
+  const isUnverifiedAdminEmail = Boolean(
+    user && !user.emailVerified && user?.email?.toLowerCase() === ADMIN_EMAIL
+  );
 
   const [tab, setTab] = useState("appointments");
   const [appointments, setAppointments] = useState([]);
@@ -53,6 +60,9 @@ export default function AdminDashboard() {
   const [reviewsList, setReviewsList] = useState([]);
   const [loading, setLoading] = useState(true);
   const [busyId, setBusyId] = useState("");
+  const [adminEmailInput, setAdminEmailInput] = useState(ADMIN_EMAIL);
+  const [adminPassInput, setAdminPassInput] = useState("");
+  const [signingIn, setSigningIn] = useState(false);
 
   // Quick Reply & Prescription modals
   const [replyTarget, setReplyTarget] = useState(null);
@@ -311,6 +321,17 @@ export default function AdminDashboard() {
   }
 
   if (!user || !isAdmin) {
+    const handleEmailAdminLogin = async (e) => {
+      e.preventDefault();
+      if (!adminEmailInput.trim() || !adminPassInput) return;
+      setSigningIn(true);
+      try {
+        await signInWithEmailPass(adminEmailInput.trim(), adminPassInput);
+      } finally {
+        setSigningIn(false);
+      }
+    };
+
     return (
       <main className="max-w-xl mx-auto px-4 py-14 pb-24">
         <div className="bg-white border border-slate-200 rounded-3xl p-8 text-center shadow-sm">
@@ -321,15 +342,31 @@ export default function AdminDashboard() {
             Admin Control Center Login
           </h1>
           <p className="mt-2 text-sm text-slate-600 leading-relaxed">
-            Sign in with your verified administrator Google account (
+            Sign in with your verified administrator account (
             <span className="font-mono font-semibold text-slate-900">{ADMIN_EMAIL}</span>) to
             manage all appointments, doctors, clinics, registered users, and reviews.
           </p>
 
-          {user && !isAdmin && (
+          {isUnverifiedAdminEmail && (
+            <div className="mt-4 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900 space-y-2">
+              <p>
+                Signed in as <strong>{user.email}</strong>, but your email is not verified yet.
+                Verify your inbox link or sign in with Google below.
+              </p>
+              <button
+                type="button"
+                onClick={resendVerificationEmail}
+                className="inline-flex items-center px-3 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white font-semibold"
+              >
+                Resend Verification Email
+              </button>
+            </div>
+          )}
+
+          {user && !isAdmin && !isUnverifiedAdminEmail && (
             <div className="mt-4 p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-900">
               Currently signed in as <strong>{user.email || user.phoneNumber}</strong>. Switch to{" "}
-              <strong>{ADMIN_EMAIL}</strong> via Google Sign-In to unlock admin controls.
+              <strong>{ADMIN_EMAIL}</strong> to unlock admin controls.
             </div>
           )}
 
@@ -350,6 +387,37 @@ export default function AdminDashboard() {
             >
               Sign In as Admin with Google
             </button>
+          </div>
+
+          <div className="mt-6 pt-6 border-t border-slate-200 text-left">
+            <p className="text-xs font-semibold text-slate-500 mb-3 text-center">
+              Or sign in with admin email &amp; password
+            </p>
+            <form onSubmit={handleEmailAdminLogin} className="space-y-3">
+              <input
+                type="email"
+                required
+                value={adminEmailInput}
+                onChange={(e) => setAdminEmailInput(e.target.value)}
+                placeholder="Admin email"
+                className="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#2563eb]"
+              />
+              <input
+                type="password"
+                required
+                value={adminPassInput}
+                onChange={(e) => setAdminPassInput(e.target.value)}
+                placeholder="Password"
+                className="w-full min-h-[44px] px-3.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-[#2563eb]"
+              />
+              <button
+                type="submit"
+                disabled={signingIn}
+                className="w-full min-h-[44px] rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold transition-colors disabled:opacity-60"
+              >
+                {signingIn ? "Signing in..." : "Sign In with Email"}
+              </button>
+            </form>
           </div>
         </div>
       </main>

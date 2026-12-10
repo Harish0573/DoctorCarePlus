@@ -78,15 +78,16 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-[0_1px_3px_rgba(15,23,42,0.05)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-        {/* Zone 1: Brand Wordmark + Medical Cross Icon + Official Kalmeshwar Nagpur Tag */}
+        {/* Zone 1: Brand Logo Emblem + Wordmark + Official Kalmeshwar Nagpur Tag */}
         <Link
           to="/"
-          className="flex items-center gap-2.5 shrink-0 group"
+          aria-label="DoctorCare+ Home"
+          className="flex items-center gap-3 shrink-0 group"
         >
-          <BrandMedicalCrossIcon className="w-8 h-8 shrink-0" />
+          <BrandMedicalCrossIcon className="w-10 h-10 shrink-0 drop-shadow-[0_2px_6px_rgba(29,78,216,0.22)] transition-transform duration-200 group-hover:scale-[1.04]" />
           <div className="leading-tight">
-            <span className="font-display text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 group-hover:text-[#2563eb] transition-colors block">
-              DoctorCare<span className="text-[#2563eb]">+</span>
+            <span className="font-display text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 group-hover:text-[#1d4ed8] transition-colors block">
+              DoctorCare<span className="text-[#1d4ed8]">+</span>
             </span>
             <span className="flex items-center gap-1 text-[10.5px] font-medium text-slate-500">
               <MapPin className="w-2.5 h-2.5 text-[#10b981] shrink-0" />

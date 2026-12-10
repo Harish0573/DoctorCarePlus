@@ -1,4 +1,5 @@
-import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
+import { useEffect } from "react";
+import { BrowserRouter as Router, Routes, Route, Navigate, useLocation, useNavigate } from "react-router-dom";
 import ErrorBoundary from "./components/ErrorBoundary";
 import Navbar from "./pages/Navbar";
 import Footer from "./components/Footer";
@@ -20,12 +21,31 @@ import PatientDashboard from "./pages/PatientDashboard";
 import AddClinic from "./pages/AddClinic";
 import AdminDashboard from "./pages/AdminDashboard";
 
+function AdminUrlTrigger() {
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const hasAdminQuery = params.has("admin");
+    const hasAdminHash =
+      location.hash.toLowerCase() === "#admin" || location.hash.toLowerCase() === "#/admin";
+
+    if ((hasAdminQuery || hasAdminHash) && !location.pathname.startsWith("/admin")) {
+      navigate("/admin", { replace: true });
+    }
+  }, [location.pathname, location.search, location.hash, navigate]);
+
+  return null;
+}
+
 function App() {
   return (
     <ErrorBoundary>
       <Router>
         <ScrollManager />
-        <div className="min-h-screen flex flex-col bg-[#f9fafb] text-[#1f2937]">
+        <AdminUrlTrigger />
+        <div className="min-h-screen flex flex-col bg-[#f8f8f6] text-[#18181b]">
           <Navbar />
           <ToastBanner />
 
@@ -50,6 +70,7 @@ function App() {
               <Route path="/add-clinic" element={<AddClinic />} />
               <Route path="/doctor-dashboard" element={<DoctorDashboard />} />
               <Route path="/admin" element={<AdminDashboard />} />
+              <Route path="/admin/*" element={<AdminDashboard />} />
 
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>

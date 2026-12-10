@@ -1,20 +1,37 @@
 // Custom duotone medical, consultation, watch, and navigation SVG icons for DoctorCare+
 
-export function BrandMedicalCrossIcon({ className = "w-7 h-7" }) {
+export function BrandMedicalCrossIcon({ className = "w-9 h-9" }) {
   return (
-    <svg viewBox="0 0 36 36" fill="none" className={className} aria-hidden="true">
-      <rect width="36" height="36" rx="10" fill="url(#dcBrandGrad)" />
-      <path
-        d="M15 9.5C15 8.67 15.67 8 16.5 8H19.5C20.33 8 21 8.67 21 9.5V15H26.5C27.33 15 28 15.67 28 16.5V19.5C28 20.33 27.33 21 26.5 21H21V26.5C21 27.33 20.33 28 19.5 28H16.5C15.67 28 15 27.33 15 26.5V21H9.5C8.67 21 8 20.33 8 19.5V16.5C8 15.67 8.67 15 9.5 15H15V9.5Z"
-        fill="#FFFFFF"
-      />
-      <circle cx="27.5" cy="8.5" r="3" fill="#10b981" />
+    <svg viewBox="0 0 64 64" fill="none" className={className} aria-hidden="true">
       <defs>
-        <linearGradient id="dcBrandGrad" x1="0" y1="0" x2="36" y2="36" gradientUnits="userSpaceOnUse">
-          <stop stopColor="#2563eb" />
-          <stop offset="1" stopColor="#1d4ed8" />
+        <linearGradient id="dcBrandGrad" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+          <stop offset="0%" stopColor="#2563eb" />
+          <stop offset="100%" stopColor="#1e40af" />
         </linearGradient>
       </defs>
+      <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#dcBrandGrad)" />
+      <rect
+        x="3"
+        y="3"
+        width="58"
+        height="58"
+        rx="15"
+        stroke="#FFFFFF"
+        strokeOpacity="0.18"
+        strokeWidth="2"
+      />
+      <path
+        d="M27 15.5C27 14.12 28.12 13 29.5 13H34.5C35.88 13 37 14.12 37 15.5V27H48.5C49.88 27 51 28.12 51 29.5V34.5C51 35.88 49.88 37 48.5 37H37V48.5C37 49.88 35.88 51 34.5 51H29.5C28.12 51 27 49.88 27 48.5V37H15.5C14.12 37 13 35.88 13 34.5V29.5C13 28.12 14.12 27 15.5 27H27V15.5Z"
+        fill="#FFFFFF"
+      />
+      <path
+        d="M17.5 32H25.2L28.2 26.2L32.4 38.2L36 29.5L38.2 32H46.5"
+        stroke="#10b981"
+        strokeWidth="2.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <circle cx="49" cy="15" r="5" fill="#10b981" stroke="#FFFFFF" strokeWidth="2.2" />
     </svg>
   );
 }

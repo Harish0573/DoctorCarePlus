@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="dcLogoGrad" x1="6" y1="4" x2="58" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2563eb" />
+      <stop offset="100%" stop-color="#1e40af" />
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#dcLogoGrad)" />
+  <rect x="3" y="3" width="58" height="58" rx="15" stroke="#ffffff" stroke-opacity="0.18" stroke-width="2" />
+  <!-- Crisp medical cross -->
+  <path
+    d="M27 15.5C27 14.12 28.12 13 29.5 13H34.5C35.88 13 37 14.12 37 15.5V27H48.5C49.88 27 51 28.12 51 29.5V34.5C51 35.88 49.88 37 48.5 37H37V48.5C37 49.88 35.88 51 34.5 51H29.5C28.12 51 27 49.88 27 48.5V37H15.5C14.12 37 13 35.88 13 34.5V29.5C13 28.12 14.12 27 15.5 27H27V15.5Z"
+    fill="#ffffff"
+  />
+  <!-- Subtle emerald ECG pulse line across center -->
+  <path
+    d="M17.5 32H25.2L28.2 26.2L32.4 38.2L36 29.5L38.2 32H46.5"
+    stroke="#10b981"
+    stroke-width="2.8"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- Verified emerald plus dot -->
+  <circle cx="49" cy="15" r="5" fill="#10b981" stroke="#ffffff" stroke-width="2.2" />
+</svg>
