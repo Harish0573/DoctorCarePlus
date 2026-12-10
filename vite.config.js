@@ -9,6 +9,9 @@ export default defineConfig({
     tailwindcss(), // ✅ works with @tailwindcss/vite
   ],
   server: {
-    port: 3111,
+    host: '0.0.0.0',
+    port: 3000,
+    allowedHosts: true,
+    hmr: process.env.DISABLE_HMR !== 'true',
   },
 })

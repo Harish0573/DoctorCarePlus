@@ -1,58 +1,67 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import { useUser } from "./context/UserContext";
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
+import ErrorBoundary from "./components/ErrorBoundary";
+import Navbar from "./pages/Navbar";
+import Footer from "./components/Footer";
+import MobileBottomNav from "./components/MobileBottomNav";
+import FridayAssistant from "./components/FridayAssistant";
+import NotificationCenter from "./components/NotificationCenter";
+import ToastBanner from "./components/ToastBanner";
+import ScrollManager from "./components/ScrollManager";
+import PageTransition from "./components/PageTransition";
 
-import DoctorProfile from "./doctorDashboard";
+import Home from "./pages/home";
+import DoctorProfilePage from "./pages/DoctorProfilePage";
 import AppointmentBooking from "./AppointmentBooking";
 import Confirmation from "./Confirmation";
-import Navbar from "./pages/Navbar";
-import DoctorRegister from "./pages/DoctorRegister";
-import Home from "./pages/home";
-
-// 👉 NEW PAGES (create these if not exist)
 import Login from "./pages/Login";
-import Register from "./pages/Register";
-import DoctorLogin from "./pages/DoctorLogin";
+import DoctorRegister from "./pages/DoctorRegister";
 import DoctorDashboard from "./pages/DoctorDashboard";
-import PatientAppointments from "./pages/PatientAppointments";
 import PatientDashboard from "./pages/PatientDashboard";
-
-
+import AddClinic from "./pages/AddClinic";
+import AdminDashboard from "./pages/AdminDashboard";
 
 function App() {
-  const { user } = useUser();
-
   return (
-    <Router>
-      <div className="app">
+    <ErrorBoundary>
+      <Router>
+        <ScrollManager />
+        <div className="min-h-screen flex flex-col bg-[#f9fafb] text-[#1f2937]">
+          <Navbar />
+          <ToastBanner />
 
-        {/* ✅ Navbar always visible */}
-        <Navbar />
+          <PageTransition>
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/doctor/:id" element={<DoctorProfilePage />} />
+              <Route path="/book" element={<AppointmentBooking />} />
+              <Route path="/confirmation" element={<Confirmation />} />
 
-        <Routes>
+              {/* Auth routes */}
+              <Route path="/login" element={<Login />} />
+              <Route path="/register" element={<Login />} />
+              <Route path="/doctor-login" element={<Login />} />
 
-          {/* PUBLIC */}
-          <Route path="/" element={<Home />} />
+              {/* Patient routes */}
+              <Route path="/patient/dashboard" element={<PatientDashboard />} />
+              <Route path="/appointments" element={<PatientDashboard />} />
 
-          {/* PATIENT */}
-          <Route path="/register" element={<Register />} />
-          <Route path="/login" element={<Login />} />
-          <Route path="/appointments" element={<PatientAppointments />} />
+              {/* Physician, Clinic & Admin routes */}
+              <Route path="/register-doctor" element={<DoctorRegister />} />
+              <Route path="/add-clinic" element={<AddClinic />} />
+              <Route path="/doctor-dashboard" element={<DoctorDashboard />} />
+              <Route path="/admin" element={<AdminDashboard />} />
 
-          {/* BOOKING */}
-          <Route path="/book" element={<AppointmentBooking />} />
-          <Route path="/confirmation" element={<Confirmation />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </PageTransition>
 
-          {/* DOCTOR */}
-          <Route path="/register-doctor" element={<DoctorRegister />} />
-          <Route path="/doctor-login" element={<DoctorLogin />} />
-          <Route path="/doctor-dashboard" element={<DoctorDashboard />} />
-
-          {/* DOCTOR PROFILE */}
-          <Route path="/doctor/:id" element={<DoctorProfile />} />
-<Route path="/patient/dashboard" element={<PatientDashboard />} />
-        </Routes>
-      </div>
-    </Router>
+          <Footer />
+          <MobileBottomNav />
+          <NotificationCenter />
+          <FridayAssistant />
+        </div>
+      </Router>
+    </ErrorBoundary>
   );
 }
 

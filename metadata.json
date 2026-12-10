@@ -1,0 +1,11 @@
+{
+  "name": "DoctorCare+",
+  "description": "Book verified doctors, clinics, and instant HD video consultations across Kalmeshwar, Nagpur, and India.",
+  "requestFramePermissions": [
+    "microphone",
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
