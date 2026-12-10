@@ -1,0 +1,378 @@
+/* src/DoctorProfile.css */
+.doctor-profile {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.profile-header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3rem;
+  margin-bottom: 3rem;
+  padding: 2rem;
+  background: white;
+  border-radius: 15px;
+  box-shadow: var(--shadow);
+}
+
+.doctor-image {
+  position: relative;
+}
+
+.doctor-avatar {
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background-color: #dbeafe;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 4rem;
+  color: var(--primary);
+  position: relative;
+  overflow: hidden;
+}
+
+.doctor-avatar::before {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 4px solid var(--primary);
+  box-sizing: border-box;
+}
+
+.doctor1::after { content: "👩‍⚕️"; }
+.doctor2::after { content: "👨‍⚕️"; }
+.doctor3::after { content: "👩‍⚕️"; }
+.doctor4::after { content: "👨‍⚕️"; }
+.doctor5::after { content: "👩‍⚕️"; }
+.doctor6::after { content: "👨‍⚕️"; }
+
+.rating-badge {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: white;
+  padding: 0.5rem 1.5rem;
+  border-radius: 30px;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 600;
+  color: var(--warning);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  border: 1px solid var(--border);
+}
+
+.rating-badge i {
+  color: var(--warning);
+}
+
+.doctor-info {
+  flex: 1;
+  min-width: 300px;
+}
+
+.doctor-info h1 {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--text);
+}
+
+.specialty {
+  font-size: 1.25rem;
+  color: var(--primary);
+  font-weight: 600;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.experience {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  color: var(--text-light);
+  font-size: 1.1rem;
+}
+
+.languages {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 2rem;
+  padding: 0.75rem 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  color: var(--text);
+}
+
+.languages i {
+  color: var(--primary);
+  font-size: 1.25rem;
+}
+
+.actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.actions .btn {
+  padding: 0.9rem 1.5rem;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.profile-content {
+  background: white;
+  border-radius: 15px;
+  box-shadow: var(--shadow);
+  padding: 3rem;
+  margin-bottom: 3rem;
+}
+
+.profile-section {
+  margin-bottom: 3rem;
+}
+
+.profile-section:last-child {
+  margin-bottom: 0;
+}
+
+.profile-section h2 {
+  font-size: 1.8rem;
+  margin-bottom: 1.5rem;
+  color: var(--text);
+  position: relative;
+  padding-bottom: 0.75rem;
+}
+
+.profile-section h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 60px;
+  height: 4px;
+  background: var(--primary);
+  border-radius: 2px;
+}
+
+.profile-section p {
+  line-height: 1.8;
+  margin-bottom: 1.25rem;
+  color: var(--text);
+}
+
+.profile-section ul {
+  padding-left: 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.profile-section ul li {
+  margin-bottom: 0.75rem;
+  color: var(--text);
+  position: relative;
+}
+
+.profile-section ul li::before {
+  content: '•';
+  color: var(--primary);
+  font-weight: bold;
+  display: inline-block;
+  width: 1em;
+  margin-left: -1em;
+}
+
+.availability-slots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.time-slot {
+  padding: 0.75rem 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: #f9fafb;
+  font-weight: 500;
+  min-width: 120px;
+  text-align: center;
+}
+
+.time-slot.available {
+  background: #e0f2fe;
+  border-color: #bae6fd;
+  color: var(--primary);
+}
+
+.reviews {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.review {
+  background: #f9fafb;
+  border-radius: 15px;
+  padding: 1.5rem;
+  border-left: 4px solid var(--primary);
+}
+
+.review-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: #dbeafe;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.5rem;
+  color: var(--primary);
+  flex-shrink: 0;
+}
+
+.patient1::after { content: "👩"; }
+.patient2::after { content: "👨"; }
+
+.stars {
+  display: flex;
+  gap: 0.25rem;
+  color: var(--warning);
+}
+
+.review h4 {
+  font-size: 1.1rem;
+  margin-bottom: 0.25rem;
+}
+
+.cta-section {
+  text-align: center;
+  padding: 3rem;
+  background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+  color: white;
+  border-radius: 15px;
+  margin-bottom: 3rem;
+}
+
+.cta-section h2 {
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.cta-section .btn {
+  padding: 1.25rem 2.5rem;
+  font-size: 1.25rem;
+  background: white;
+  color: var(--primary);
+  font-weight: 600;
+  border-radius: 50px;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  transition: all 0.3s ease;
+}
+
+.cta-section .btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Responsive Styles */
+@media (max-width: 992px) {
+  .profile-header {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  
+  .doctor-info {
+    align-items: center;
+  }
+  
+  .languages, .experience {
+    justify-content: center;
+  }
+  
+  .actions {
+    justify-content: center;
+  }
+  
+  .profile-section h2::after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+}
+
+@media (max-width: 768px) {
+  .profile-header, .profile-content, .cta-section {
+    padding: 1.5rem;
+  }
+  
+  .doctor-avatar {
+    width: 150px;
+    height: 150px;
+    font-size: 3rem;
+  }
+  
+  .doctor-info h1 {
+    font-size: 2rem;
+  }
+  
+  .profile-section h2 {
+    font-size: 1.5rem;
+  }
+  
+  .cta-section h2 {
+    font-size: 1.75rem;
+  }
+  
+  .reviews {
+    grid-template-columns: 1fr;
+  }
+  
+  .availability-slots {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 480px) {
+  .actions {
+    flex-direction: column;
+    width: 100%;
+  }
+  
+  .actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .time-slot {
+    width: 100%;
+  }
+  
+  .cta-section {
+    padding: 1.5rem 1rem;
+  }
+  
+  .cta-section .btn {
+    width: 100%;
+  }
+}
