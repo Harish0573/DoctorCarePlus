@@ -35,6 +35,107 @@ const INITIAL_MESSAGE = {
   ],
 };
 
+const ROUTE_POPUPS = {
+  home: [
+    {
+      tag: "Quick Care",
+      title: "Headache, fever or cold?",
+      body: "Tap for quick home relief & safe OTC guidance.",
+      prompt: "I have mild fever and headache, what should I do?",
+    },
+    {
+      tag: "Doctor Match",
+      title: "Not sure which specialist?",
+      body: "Share your symptoms — I'll suggest the right doctor.",
+      prompt: "Help me pick the right specialist for my symptoms",
+    },
+    {
+      tag: "Same-Day Slots",
+      title: "Need a doctor today?",
+      body: "Find open clinic or HD video slots in seconds.",
+      prompt: "Which doctors are available today for a video consult?",
+    },
+    {
+      tag: "Medicine Info",
+      title: "Question about a medicine?",
+      body: "Get clear, step-by-step guidance anytime.",
+      prompt: "Can you guide me on safe everyday OTC relief?",
+    },
+    {
+      tag: "Checkups",
+      title: "Planning a health checkup?",
+      body: "I can help choose the right preventive panel.",
+      prompt: "Which preventive health checkup package should I book?",
+    },
+  ],
+  book: [
+    {
+      tag: "Booking Help",
+      title: "Clinic or HD video visit?",
+      body: "Tell me your concern and I'll suggest the best option.",
+      prompt: "Should I book an in-clinic visit or a video consult?",
+    },
+    {
+      tag: "Visit Prep",
+      title: "Ready for your consult?",
+      body: "Tap for a quick 3-point checklist before your visit.",
+      prompt: "What should I prepare before my doctor appointment?",
+    },
+  ],
+  doctor: [
+    {
+      tag: "Consult Tip",
+      title: "Checking this doctor?",
+      body: "Ask what symptoms or reports to keep ready.",
+      prompt: "What details should I share with this specialist?",
+    },
+    {
+      tag: "Quick Guide",
+      title: "Need home relief first?",
+      body: "Share how you feel while you pick a time slot.",
+      prompt: "Can you suggest gentle home care before my appointment?",
+    },
+  ],
+  patient: [
+    {
+      tag: "My Care",
+      title: "Questions after a visit?",
+      body: "Ask Friday about recovery tips or follow-up care.",
+      prompt: "Can you share simple everyday recovery tips?",
+    },
+    {
+      tag: "Symptom Check",
+      title: "Feeling mild symptoms?",
+      body: "Tell me what you feel — I help step by step.",
+      prompt: "I'm feeling a bit unwell today, can you help?",
+    },
+  ],
+  portal: [
+    {
+      tag: "Quick Guide",
+      title: "Setting up your clinic?",
+      body: "Ask me anything about listings, slots, or profiles.",
+      prompt: "How do I manage daily slots and clinic listings?",
+    },
+  ],
+};
+
+function getPopupsForRoute(pathname) {
+  if (pathname.startsWith("/book")) return ROUTE_POPUPS.book;
+  if (pathname.startsWith("/doctor/")) return ROUTE_POPUPS.doctor;
+  if (pathname.startsWith("/patient") || pathname.startsWith("/appointments")) {
+    return ROUTE_POPUPS.patient;
+  }
+  if (
+    pathname.startsWith("/doctor-dashboard") ||
+    pathname.startsWith("/register-doctor") ||
+    pathname.startsWith("/add-clinic")
+  ) {
+    return ROUTE_POPUPS.portal;
+  }
+  return ROUTE_POPUPS.home;
+}
+
 function clamp(val, min, max) {
   return Math.max(min, Math.min(max, val));
 }
@@ -59,7 +160,46 @@ export default function FridayAssistant() {
   const [error, setError] = useState("");
   const [listening, setListening] = useState(false);
   const [showTeaser, setShowTeaser] = useState(true);
+  const [teaserIndex, setTeaserIndex] = useState(0);
+  const [iconHop, setIconHop] = useState(false);
   const [serverChatReady, setServerChatReady] = useState(false);
+
+  const routePopups = getPopupsForRoute(location.pathname);
+  const activePopup = routePopups[teaserIndex % routePopups.length] || routePopups[0];
+
+  // Show a fresh contextual popup when switching pages (hidden on /admin)
+  useEffect(() => {
+    if (location.pathname.startsWith("/admin")) {
+      setShowTeaser(false);
+      return;
+    }
+    setTeaserIndex(0);
+    setShowTeaser(false);
+    const showTimer = setTimeout(() => {
+      if (!fridayOpen) {
+        setShowTeaser(true);
+        setIconHop(true);
+      }
+    }, 1100);
+    return () => clearTimeout(showTimer);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [location.pathname]);
+
+  // Rotate through multiple different helpful popups as the user browses the site
+  useEffect(() => {
+    if (fridayOpen || !showTeaser || routePopups.length <= 1) return;
+    const interval = setInterval(() => {
+      setTeaserIndex((prev) => (prev + 1) % routePopups.length);
+      setIconHop(true);
+    }, 8500);
+    return () => clearInterval(interval);
+  }, [fridayOpen, showTeaser, routePopups.length]);
+
+  useEffect(() => {
+    if (!iconHop) return;
+    const t = setTimeout(() => setIconHop(false), 560);
+    return () => clearTimeout(t);
+  }, [iconHop]);
 
   useEffect(() => {
     let mounted = true;
@@ -370,11 +510,6 @@ export default function FridayAssistant() {
     setFridayOpen((prev) => !prev);
   };
 
-  const handleOpenChat = () => {
-    setShowTeaser(false);
-    setFridayOpen(true);
-  };
-
   const popupStyle = popupPos
     ? { left: `${popupPos.x}px`, top: `${popupPos.y}px` }
     : undefined;
@@ -617,14 +752,21 @@ export default function FridayAssistant() {
           btnPos ? "" : "right-4 bottom-[86px] md:right-6 md:bottom-6"
         } touch-none select-none`}
       >
-        {/* Floating Pop-up Message Bubble positioned cleanly above the icon when closed */}
-        {showTeaser && !fridayOpen && (
-          <div className="absolute bottom-[66px] right-0 w-[212px] bg-white border border-slate-200 rounded-2xl rounded-br-sm px-3.5 py-2.5 shadow-lg text-xs text-slate-800">
+        {/* Rotating Context-Aware Pop-up Bubble positioned cleanly above the icon when closed */}
+        {showTeaser && !fridayOpen && activePopup && (
+          <div
+            key={`${location.pathname}-${teaserIndex}`}
+            className={`dc-popup-in absolute bottom-[66px] ${
+              btnPos && typeof window !== "undefined" && btnPos.x < window.innerWidth / 2
+                ? "left-0 rounded-bl-sm"
+                : "right-0 rounded-br-sm"
+            } w-[230px] bg-white border border-slate-200/90 rounded-2xl px-3.5 py-2.5 shadow-[0_12px_30px_rgba(15,23,42,0.14)] text-xs text-slate-800`}
+          >
             <button
               type="button"
               data-no-drag="true"
               onClick={() => setShowTeaser(false)}
-              aria-label="Dismiss welcome message"
+              aria-label="Dismiss tip"
               className="absolute -top-2 -right-2 w-5 h-5 rounded-full bg-slate-800 text-white flex items-center justify-center hover:bg-slate-950"
             >
               <X className="w-3 h-3" />
@@ -632,12 +774,40 @@ export default function FridayAssistant() {
             <button
               type="button"
               data-no-drag="true"
-              onClick={handleOpenChat}
-              className="text-left block w-full"
+              onClick={() => {
+                setShowTeaser(false);
+                setPopupPos(computePopupAnchorNearButton());
+                setFridayOpen(true);
+                if (activePopup.prompt) {
+                  sendMessage(activePopup.prompt);
+                }
+              }}
+              className="text-left block w-full group"
             >
-              <p className="font-display font-bold text-[#1d4ed8] text-xs">Need quick care help?</p>
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-[10px] font-semibold uppercase tracking-wide text-[#0da271]">
+                  {activePopup.tag}
+                </span>
+                {routePopups.length > 1 && (
+                  <span className="flex items-center gap-1" aria-hidden="true">
+                    {routePopups.map((_, i) => (
+                      <span
+                        key={i}
+                        className={`w-1.5 h-1.5 rounded-full transition-colors ${
+                          i === teaserIndex % routePopups.length
+                            ? "bg-[#1d4ed8]"
+                            : "bg-slate-200"
+                        }`}
+                      />
+                    ))}
+                  </span>
+                )}
+              </div>
+              <p className="mt-1 font-display font-bold text-[#1d4ed8] group-hover:text-[#1e40af] text-xs leading-snug">
+                {activePopup.title}
+              </p>
               <p className="text-[11px] text-slate-600 mt-0.5 leading-snug">
-                Tap for symptom tips & doctor finder, or drag anywhere.
+                {activePopup.body}
               </p>
             </button>
           </div>
@@ -653,9 +823,9 @@ export default function FridayAssistant() {
           aria-expanded={fridayOpen}
           className={`w-14 h-14 rounded-full bg-white border shadow-[0_8px_24px_rgba(15,23,42,0.18)] flex items-center justify-center cursor-grab active:cursor-grabbing active:scale-95 transition-all ${
             fridayOpen ? "border-[#2563eb] ring-2 ring-[#2563eb]/35" : "border-slate-200"
-          }`}
+          } ${iconHop && !fridayOpen ? "dc-friday-hop" : ""}`}
         >
-          <FridayRealIcon className="w-11 h-11" />
+          <FridayRealIcon className="w-11 h-11" animated={!fridayOpen} />
         </button>
       </div>
     </>

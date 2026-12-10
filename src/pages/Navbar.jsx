@@ -10,7 +10,6 @@ import {
   MapPin,
 } from "lucide-react";
 import { useUser } from "../context/UserContext";
-import { OFFICIAL_LOCATION } from "../data/featuredDoctors";
 import {
   BrandMedicalCrossIcon,
   NavHomeIcon,
@@ -28,7 +27,16 @@ const NAV_LINKS = [
 ];
 
 export default function Navbar() {
-  const { user, profile, logout, unreadCount, setNotifOpen } = useUser();
+  const {
+    user,
+    profile,
+    logout,
+    unreadCount,
+    setNotifOpen,
+    userLocation,
+    locatingUser,
+    detectUserLocation,
+  } = useUser();
   const location = useLocation();
   const navigate = useNavigate();
   const [accountOpen, setAccountOpen] = useState(false);
@@ -78,25 +86,38 @@ export default function Navbar() {
   return (
     <header className="sticky top-0 z-40 bg-white border-b border-slate-200 shadow-[0_1px_3px_rgba(15,23,42,0.05)]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
-        {/* Zone 1: Brand Logo Emblem + Wordmark + Official Kalmeshwar Nagpur Tag */}
-        <Link
-          to="/"
-          aria-label="DoctorCare+ Home"
-          className="flex items-center gap-3 shrink-0 group"
-        >
-          <BrandMedicalCrossIcon className="w-10 h-10 shrink-0 drop-shadow-[0_2px_6px_rgba(29,78,216,0.22)] transition-transform duration-200 group-hover:scale-[1.04]" />
-          <div className="leading-tight">
-            <span className="font-display text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 group-hover:text-[#1d4ed8] transition-colors block">
-              DoctorCare<span className="text-[#1d4ed8]">+</span>
-            </span>
-            <span className="flex items-center gap-1 text-[10.5px] font-medium text-slate-500">
-              <MapPin className="w-2.5 h-2.5 text-[#10b981] shrink-0" />
-              <span className="truncate max-w-[155px] sm:max-w-none">
-                Kalmeshwar, Nagpur
+        {/* Zone 1: Brand Logo Emblem + Wordmark (shows patient location only after login) */}
+        <div className="flex items-center gap-3 shrink-0">
+          <Link
+            to="/"
+            aria-label="DoctorCare+ Home"
+            className="flex items-center gap-3 shrink-0 group"
+          >
+            <BrandMedicalCrossIcon className="w-10 h-10 shrink-0 drop-shadow-[0_2px_6px_rgba(29,78,216,0.22)] transition-transform duration-200 group-hover:scale-[1.04]" />
+            <div className="leading-tight">
+              <span className="font-display text-lg sm:text-xl font-extrabold tracking-tight text-slate-900 group-hover:text-[#1d4ed8] transition-colors block">
+                DoctorCare<span className="text-[#1d4ed8]">+</span>
               </span>
-            </span>
-          </div>
-        </Link>
+              {user && userLocation && (
+                <span className="flex items-center gap-1 text-[10.5px] font-medium text-slate-500">
+                  <MapPin className="w-2.5 h-2.5 text-[#10b981] shrink-0" />
+                  <span className="truncate max-w-[155px] sm:max-w-none">{userLocation}</span>
+                </span>
+              )}
+            </div>
+          </Link>
+          {user && !userLocation && (
+            <button
+              type="button"
+              onClick={() => detectUserLocation()}
+              disabled={locatingUser}
+              className="hidden sm:inline-flex items-center gap-1 text-[11px] font-medium text-slate-500 hover:text-[#1d4ed8] px-2 py-1 rounded-lg hover:bg-blue-50 transition-colors"
+            >
+              <MapPin className="w-3 h-3 text-[#10b981] shrink-0" />
+              <span>{locatingUser ? "Locating..." : "Set location"}</span>
+            </button>
+          )}
+        </div>
 
         {/* Zone 2: Desktop Primary Navigation with Smooth Gliding Soft Bubble */}
         <nav
@@ -185,7 +206,7 @@ export default function Navbar() {
                         {profile?.displayName || user.displayName || "DoctorCare+ Member"}
                       </p>
                       <p className="text-xs text-slate-500 truncate">
-                        {user.email || user.phoneNumber || OFFICIAL_LOCATION.short}
+                        {user.email || user.phoneNumber || userLocation || "Signed-in account"}
                       </p>
                     </div>
                     <div className="py-1">

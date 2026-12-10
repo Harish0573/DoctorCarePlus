@@ -3,6 +3,17 @@ import clinicConsultationImg from "../assets/images/clinic_consultation_suite_17
 import clinicDiagnosticsImg from "../assets/images/clinic_diagnostics_lounge_1796891429104.jpg";
 import clinicFamilyPavilionImg from "../assets/images/clinic_family_pavilion_1796891429800.jpg";
 
+import doctorCardiologyImg from "../assets/images/doctor_cardiology_1796884713267.jpg";
+import doctorNeurologyImg from "../assets/images/doctor_neurology_1796884711686.jpg";
+import doctorPediatricsImg from "../assets/images/doctor_pediatrics_1796884712569.jpg";
+import doctorOrthopedicsImg from "../assets/images/doctor_orthopedics_1796884713672.jpg";
+import doctorDermatologyImg from "../assets/images/doctor_dermatology_1796884713199.jpg";
+import doctorGeneralMedicineImg from "../assets/images/doctor_general_medicine_1796885944909.jpg";
+import doctorGynecologyImg from "../assets/images/doctor_gynecology_1796885945550.jpg";
+import doctorDentistryImg from "../assets/images/doctor_dentistry_1796885946770.jpg";
+import doctorPsychiatryImg from "../assets/images/doctor_psychiatry_1796885947261.jpg";
+import doctorOphthalmologyImg from "../assets/images/doctor_ophthalmology_1796885948422.jpg";
+
 export const HERO_CLINIC_IMAGE = heroClinicImg;
 
 export const CLINIC_GALLERY_IMAGES = {
@@ -12,17 +23,42 @@ export const CLINIC_GALLERY_IMAGES = {
   familyPavilion: clinicFamilyPavilionImg,
 };
 
+const LEGACY_DOCTOR_IMAGE_MAP = {
+  "/src/assets/images/doctor_cardiology_1796884713267.jpg": doctorCardiologyImg,
+  "/src/assets/images/doctor_neurology_1796884711686.jpg": doctorNeurologyImg,
+  "/src/assets/images/doctor_pediatrics_1796884712569.jpg": doctorPediatricsImg,
+  "/src/assets/images/doctor_orthopedics_1796884713672.jpg": doctorOrthopedicsImg,
+  "/src/assets/images/doctor_dermatology_1796884713199.jpg": doctorDermatologyImg,
+  "/src/assets/images/doctor_general_medicine_1796885944909.jpg": doctorGeneralMedicineImg,
+  "/src/assets/images/doctor_gynecology_1796885945550.jpg": doctorGynecologyImg,
+  "/src/assets/images/doctor_dentistry_1796885946770.jpg": doctorDentistryImg,
+  "/src/assets/images/doctor_psychiatry_1796885947261.jpg": doctorPsychiatryImg,
+  "/src/assets/images/doctor_ophthalmology_1796885948422.jpg": doctorOphthalmologyImg,
+};
+
+export function resolveBundledDoctorImage(url) {
+  if (!url || typeof url !== "string") return "";
+  const trimmed = url.trim();
+  if (LEGACY_DOCTOR_IMAGE_MAP[trimmed]) {
+    return LEGACY_DOCTOR_IMAGE_MAP[trimmed];
+  }
+  const matchKey = Object.keys(LEGACY_DOCTOR_IMAGE_MAP).find((key) =>
+    trimmed.endsWith(key.split("/").pop())
+  );
+  return matchKey ? LEGACY_DOCTOR_IMAGE_MAP[matchKey] : trimmed;
+}
+
 export const DOCTOR_PORTRAIT_PRESETS = [
-  { label: "Cardiology", url: "/src/assets/images/doctor_cardiology_1796884713267.jpg" },
-  { label: "Neurology", url: "/src/assets/images/doctor_neurology_1796884711686.jpg" },
-  { label: "Pediatrics", url: "/src/assets/images/doctor_pediatrics_1796884712569.jpg" },
-  { label: "Orthopedics", url: "/src/assets/images/doctor_orthopedics_1796884713672.jpg" },
-  { label: "Dermatology", url: "/src/assets/images/doctor_dermatology_1796884713199.jpg" },
-  { label: "General Medicine", url: "/src/assets/images/doctor_general_medicine_1796885944909.jpg" },
-  { label: "Gynecology", url: "/src/assets/images/doctor_gynecology_1796885945550.jpg" },
-  { label: "Dentistry", url: "/src/assets/images/doctor_dentistry_1796885946770.jpg" },
-  { label: "Psychiatry", url: "/src/assets/images/doctor_psychiatry_1796885947261.jpg" },
-  { label: "Ophthalmology", url: "/src/assets/images/doctor_ophthalmology_1796885948422.jpg" },
+  { label: "Cardiology", url: doctorCardiologyImg },
+  { label: "Neurology", url: doctorNeurologyImg },
+  { label: "Pediatrics", url: doctorPediatricsImg },
+  { label: "Orthopedics", url: doctorOrthopedicsImg },
+  { label: "Dermatology", url: doctorDermatologyImg },
+  { label: "General Medicine", url: doctorGeneralMedicineImg },
+  { label: "Gynecology", url: doctorGynecologyImg },
+  { label: "Dentistry", url: doctorDentistryImg },
+  { label: "Psychiatry", url: doctorPsychiatryImg },
+  { label: "Ophthalmology", url: doctorOphthalmologyImg },
 ];
 
 export const FEATURED_DOCTORS = [
@@ -43,7 +79,7 @@ export const FEATURED_DOCTORS = [
     availabilityNote: "Same-day ECG review & HD video slots open",
     bio: "Senior interventional cardiologist specializing in preventive heart health, hypertension management, echocardiography, and minimally invasive cardiac care.",
     languages: ["English", "Hindi", "Marathi"],
-    photoUrl: "/src/assets/images/doctor_cardiology_1796884713267.jpg",
+    photoUrl: doctorCardiologyImg,
     rating: 0,
     reviewCount: 0,
     nextSlot: "Today, 2:00 PM",
@@ -66,7 +102,7 @@ export const FEATURED_DOCTORS = [
     availabilityNote: "Kalmeshwar Main Road Clinic & instant HD video consults",
     bio: "Experienced internal medicine physician focused on preventive screenings, thyroid and diabetes care, seasonal infections, and family care in Kalmeshwar & Nagpur.",
     languages: ["English", "Hindi", "Marathi"],
-    photoUrl: "/src/assets/images/doctor_general_medicine_1796885944909.jpg",
+    photoUrl: doctorGeneralMedicineImg,
     rating: 0,
     reviewCount: 0,
     nextSlot: "Today, 11:30 AM",
@@ -89,7 +125,7 @@ export const FEATURED_DOCTORS = [
     availabilityNote: "PCOS, prenatal care & private video consultations",
     bio: "Compassionate gynecologist offering comprehensive women's wellness, PCOS management, high-risk pregnancy monitoring, and preventive screenings across Nagpur & Kalmeshwar.",
     languages: ["English", "Hindi", "Marathi"],
-    photoUrl: "/src/assets/images/doctor_gynecology_1796885945550.jpg",
+    photoUrl: doctorGynecologyImg,
     rating: 0,
     reviewCount: 0,
     nextSlot: "Today, 2:00 PM",
@@ -112,7 +148,7 @@ export const FEATURED_DOCTORS = [
     availabilityNote: "Migraine, sleep & neuro-diagnostic consultations",
     bio: "Board-certified neurologist focused on chronic migraine therapy, sleep medicine, stroke prevention, and neuro-diagnostic evaluations.",
     languages: ["English", "French"],
-    photoUrl: "/src/assets/images/doctor_neurology_1796884711686.jpg",
+    photoUrl: doctorNeurologyImg,
     rating: 0,
     reviewCount: 0,
     nextSlot: "Today, 4:00 PM",
@@ -135,7 +171,7 @@ export const FEATURED_DOCTORS = [
     availabilityNote: "Same-day parent video check-ins & vaccination clinic",
     bio: "Dedicated family pediatrician providing newborn wellness, immunization guidance, childhood allergy care, and same-day parent telehealth consultations.",
     languages: ["English", "German"],
-    photoUrl: "/src/assets/images/doctor_pediatrics_1796884712569.jpg",
+    photoUrl: doctorPediatricsImg,
     rating: 0,
     reviewCount: 0,
     nextSlot: "Today, 11:30 AM",
@@ -158,7 +194,7 @@ export const FEATURED_DOCTORS = [
     availabilityNote: "Digital X-ray, painless root canal & aligner consults",
     bio: "Modern dental surgeon specializing in painless endodontics, clear aligners, digital smile design, and preventive family dentistry.",
     languages: ["English", "Hindi", "Punjabi"],
-    photoUrl: "/src/assets/images/doctor_dentistry_1796885946770.jpg",
+    photoUrl: doctorDentistryImg,
     rating: 0,
     reviewCount: 0,
     nextSlot: "Today, 2:00 PM",
@@ -181,7 +217,7 @@ export const FEATURED_DOCTORS = [
     availabilityNote: "In-clinic sports injury & knee mobility evaluations",
     bio: "Orthopedic and sports medicine specialist helping active adults recover from ligament injuries, joint pain, and spinal mobility conditions.",
     languages: ["English", "Japanese"],
-    photoUrl: "/src/assets/images/doctor_orthopedics_1796884713672.jpg",
+    photoUrl: doctorOrthopedicsImg,
     rating: 0,
     reviewCount: 0,
     nextSlot: "Today, 3:00 PM",
@@ -204,7 +240,7 @@ export const FEATURED_DOCTORS = [
     availabilityNote: "Acne, eczema & hair restoration HD video visits",
     bio: "Evidence-based dermatologist treating eczema, acne, hair restoration, and preventive skin screening with personalized treatment regimens.",
     languages: ["English", "Malayalam", "Hindi"],
-    photoUrl: "/src/assets/images/doctor_dermatology_1796884713199.jpg",
+    photoUrl: doctorDermatologyImg,
     rating: 0,
     reviewCount: 0,
     nextSlot: "Today, 3:00 PM",
@@ -227,7 +263,7 @@ export const FEATURED_DOCTORS = [
     availabilityNote: "Confidential stress, sleep & anxiety video sessions",
     bio: "Empathetic psychiatrist blending evidence-based therapy and mindful medication management for burnout, anxiety, and restorative sleep.",
     languages: ["English", "Mandarin"],
-    photoUrl: "/src/assets/images/doctor_psychiatry_1796885947261.jpg",
+    photoUrl: doctorPsychiatryImg,
     rating: 0,
     reviewCount: 0,
     nextSlot: "Today, 2:00 PM",
@@ -250,7 +286,7 @@ export const FEATURED_DOCTORS = [
     availabilityNote: "Digital eye strain, dry eye & refractive screenings",
     bio: "Senior eye surgeon specializing in dry eye therapy, LASIK evaluations, pediatric vision checks, and diabetic retinal screening.",
     languages: ["English", "Spanish"],
-    photoUrl: "/src/assets/images/doctor_ophthalmology_1796885948422.jpg",
+    photoUrl: doctorOphthalmologyImg,
     rating: 0,
     reviewCount: 0,
     nextSlot: "Today, 2:00 PM",

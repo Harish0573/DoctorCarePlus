@@ -106,8 +106,117 @@ section[id] {
   transform: none;
 }
 
+/* Lively micro-movements for the Friday care emblem & rotating site popups */
+@keyframes dcFridayFloat {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  35% {
+    transform: translateY(-2.5px) rotate(-3deg);
+  }
+  70% {
+    transform: translateY(-1px) rotate(2.5deg);
+  }
+}
+
+@keyframes dcFridayBubbleTilt {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-1.2px) scale(1.03);
+  }
+}
+
+@keyframes dcFridayCrossBeat {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+  }
+  20% {
+    transform: scale(1.14) rotate(-6deg);
+  }
+  45% {
+    transform: scale(0.96) rotate(4deg);
+  }
+  65% {
+    transform: scale(1.06) rotate(0deg);
+  }
+}
+
+@keyframes dcFridayDotRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(2.05);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(2.05);
+    opacity: 0;
+  }
+}
+
+@keyframes dcFridayHop {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  35% {
+    transform: translateY(-5px) scale(1.06);
+  }
+  65% {
+    transform: translateY(1px) scale(0.97);
+  }
+}
+
+@keyframes dcPopupIn {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.dc-friday-float {
+  animation: dcFridayFloat 4.2s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.dc-friday-hop {
+  animation: dcFridayHop 520ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.dc-friday-bubble {
+  animation: dcFridayBubbleTilt 3.4s ease-in-out infinite;
+  transform-origin: 20px 20px;
+}
+
+.dc-friday-cross {
+  animation: dcFridayCrossBeat 3.6s ease-in-out infinite;
+  transform-origin: 20px 18.5px;
+}
+
+.dc-friday-ring {
+  animation: dcFridayDotRing 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  transform-origin: 30.5px 9.5px;
+}
+
+.dc-popup-in {
+  animation: dcPopupIn 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .dc-page-enter {
+  .dc-page-enter,
+  .dc-friday-float,
+  .dc-friday-hop,
+  .dc-friday-bubble,
+  .dc-friday-cross,
+  .dc-friday-ring,
+  .dc-popup-in {
     animation: none;
   }
   .dc-section-reveal {

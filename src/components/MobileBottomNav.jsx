@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { X, MapPin, Building2, Stethoscope, LogOut, Calendar } from "lucide-react";
 import { useUser } from "../context/UserContext";
-import { OFFICIAL_LOCATION } from "../data/featuredDoctors";
 import {
   NavHomeIcon,
   NavVideoBookIcon,
@@ -14,7 +13,7 @@ import {
 export default function MobileBottomNav() {
   const location = useLocation();
   const navigate = useNavigate();
-  const { user, logout } = useUser();
+  const { user, userLocation, logout } = useUser();
   const [menuOpen, setMenuOpen] = useState(false);
 
   const tabs = [
@@ -68,10 +67,12 @@ export default function MobileBottomNav() {
             <div className="flex items-center justify-between px-2 pb-2.5 border-b border-slate-100">
               <div>
                 <p className="font-display text-sm font-bold text-slate-900">DoctorCare+ Menu</p>
-                <p className="text-[11px] text-slate-500 flex items-center gap-1 mt-0.5">
-                  <MapPin className="w-3 h-3 text-[#10b981]" />
-                  <span>{OFFICIAL_LOCATION.short}</span>
-                </p>
+                {user && userLocation && (
+                  <p className="text-[11px] text-slate-500 flex items-center gap-1 mt-0.5">
+                    <MapPin className="w-3 h-3 text-[#10b981]" />
+                    <span>{userLocation}</span>
+                  </p>
+                )}
               </div>
               <button
                 type="button"

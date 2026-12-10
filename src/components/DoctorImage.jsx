@@ -1,8 +1,14 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Stethoscope } from "lucide-react";
+import { resolveBundledDoctorImage } from "../data/featuredDoctors";
 
 export default function DoctorImage({ src, name, className = "w-full h-full object-cover" }) {
+  const resolvedSrc = resolveBundledDoctorImage(src);
   const [failed, setFailed] = useState(false);
+
+  useEffect(() => {
+    setFailed(false);
+  }, [resolvedSrc]);
 
   const initials = (name || "DR")
     .replace(/^Dr\.?\s*/i, "")
@@ -12,7 +18,7 @@ export default function DoctorImage({ src, name, className = "w-full h-full obje
     .map((part) => part[0]?.toUpperCase() || "")
     .join("");
 
-  if (!src || failed) {
+  if (!resolvedSrc || failed) {
     return (
       <div
         className={`flex flex-col items-center justify-center bg-gradient-to-br from-slate-100 via-blue-50 to-sky-100 text-[#0e3fa5] select-none ${className}`}
@@ -26,7 +32,7 @@ export default function DoctorImage({ src, name, className = "w-full h-full obje
 
   return (
     <img
-      src={src}
+      src={resolvedSrc}
       alt={name || "Doctor portrait"}
       referrerPolicy="no-referrer"
       onError={() => setFailed(true)}

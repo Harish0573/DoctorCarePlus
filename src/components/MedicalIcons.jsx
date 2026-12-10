@@ -36,21 +36,41 @@ export function BrandMedicalCrossIcon({ className = "w-9 h-9" }) {
   );
 }
 
-export function FridayRealIcon({ className = "w-8 h-8" }) {
+export function FridayRealIcon({ className = "w-8 h-8", animated = false }) {
   return (
-    <svg viewBox="0 0 40 40" fill="none" className={className} aria-hidden="true">
+    <svg
+      viewBox="0 0 40 40"
+      fill="none"
+      className={`${className} ${animated ? "dc-friday-float" : ""}`}
+      aria-hidden="true"
+    >
       {/* Clean clinical cobalt care emblem */}
       <circle cx="20" cy="20" r="17" fill="#2563eb" />
-      {/* Subtle inner care speech contour */}
-      <path
-        d="M11.5 14.5C11.5 12.57 13.07 11 15 11H25C26.93 11 28.5 12.57 28.5 14.5V22.5C28.5 24.43 26.93 26 25 26H19.4L14.6 29.3C14.04 29.68 13.28 29.28 13.28 28.6V26H15C13.07 26 11.5 24.43 11.5 22.5V14.5Z"
-        fill="#FFFFFF"
-      />
-      {/* Clean medical cross inside care bubble */}
-      <path
-        d="M18.7 14.2C18.7 13.76 19.06 13.4 19.5 13.4H20.5C20.94 13.4 21.3 13.76 21.3 14.2V17.2H24.3C24.74 17.2 25.1 17.56 25.1 18V19C25.1 19.44 24.74 19.8 24.3 19.8H21.3V22.8C21.3 23.24 20.94 23.6 20.5 23.6H19.5C19.06 23.6 18.7 23.24 18.7 22.8V19.8H15.7C15.26 19.8 14.9 19.44 14.9 19V18C14.9 17.56 15.26 17.2 15.7 17.2H18.7V14.2Z"
-        fill="#2563eb"
-      />
+      {/* Subtle inner care speech contour with gentle breath motion */}
+      <g className={animated ? "dc-friday-bubble" : ""}>
+        <path
+          d="M11.5 14.5C11.5 12.57 13.07 11 15 11H25C26.93 11 28.5 12.57 28.5 14.5V22.5C28.5 24.43 26.93 26 25 26H19.4L14.6 29.3C14.04 29.68 13.28 29.28 13.28 28.6V26H15C13.07 26 11.5 24.43 11.5 22.5V14.5Z"
+          fill="#FFFFFF"
+        />
+        {/* Clean medical cross inside care bubble with subtle heartbeat beat */}
+        <path
+          className={animated ? "dc-friday-cross" : ""}
+          d="M18.7 14.2C18.7 13.76 19.06 13.4 19.5 13.4H20.5C20.94 13.4 21.3 13.76 21.3 14.2V17.2H24.3C24.74 17.2 25.1 17.56 25.1 18V19C25.1 19.44 24.74 19.8 24.3 19.8H21.3V22.8C21.3 23.24 20.94 23.6 20.5 23.6H19.5C19.06 23.6 18.7 23.24 18.7 22.8V19.8H15.7C15.26 19.8 14.9 19.44 14.9 19V18C14.9 17.56 15.26 17.2 15.7 17.2H18.7V14.2Z"
+          fill="#2563eb"
+        />
+      </g>
+      {/* Expanding emerald pulse ring when animated */}
+      {animated && (
+        <circle
+          cx="30.5"
+          cy="9.5"
+          r="4.5"
+          fill="none"
+          stroke="#10b981"
+          strokeWidth="1.8"
+          className="dc-friday-ring"
+        />
+      )}
       {/* Emerald verified care dot accent */}
       <circle cx="30.5" cy="9.5" r="4.5" fill="#10b981" stroke="#FFFFFF" strokeWidth="1.8" />
     </svg>

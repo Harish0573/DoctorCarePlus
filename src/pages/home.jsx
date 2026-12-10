@@ -221,6 +221,7 @@ export default function Home() {
     doctorsLoading,
     favoriteIds,
     toggleFavoriteDoctor,
+    setUserLocation,
     openFridayWithPrompt,
     showToast,
   } = useUser();
@@ -372,9 +373,7 @@ export default function Home() {
 
   const detectNearestCity = () => {
     if (!navigator.geolocation) {
-      setHeroCity("Nagpur (Kalmeshwar)");
-      setSelectedCity("Nagpur (Kalmeshwar)");
-      showToast("Set to Official HQ: Nagpur (Kalmeshwar)", "info");
+      showToast("GPS is unavailable in this browser — please pick your city from the list.", "info");
       return;
     }
     setLocating(true);
@@ -392,14 +391,13 @@ export default function Home() {
         }
         setHeroCity(closest.city);
         setSelectedCity(closest.city);
+        setUserLocation(closest.city);
         setLocating(false);
         showToast(`Location set to ${closest.city}`, "success");
       },
       () => {
         setLocating(false);
-        setHeroCity("Nagpur (Kalmeshwar)");
-        setSelectedCity("Nagpur (Kalmeshwar)");
-        showToast("Location permission skipped — set to Nagpur (Kalmeshwar)", "info");
+        showToast("Location permission skipped — pick your city from the dropdown.", "info");
       },
       { enableHighAccuracy: false, timeout: 6000 }
     );
@@ -422,6 +420,7 @@ export default function Home() {
                   onChange={(e) => {
                     setHeroCity(e.target.value);
                     setSelectedCity(e.target.value);
+                    setUserLocation(e.target.value);
                   }}
                   aria-label="Choose city"
                   className="flex-1 min-w-0 min-h-[44px] bg-transparent text-sm font-medium text-slate-800 focus:outline-none"

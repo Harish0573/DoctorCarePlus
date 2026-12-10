@@ -29,7 +29,7 @@ import {
   writeBatch,
 } from "firebase/firestore";
 import { auth, db, googleProvider, OperationType, handleFirestoreError } from "../firebase";
-import { FEATURED_DOCTORS, FEATURED_CLINICS } from "../data/featuredDoctors";
+import { FEATURED_DOCTORS, FEATURED_CLINICS, CITY_COORDINATES } from "../data/featuredDoctors";
 
 const UserContext = createContext(null);
 
@@ -93,6 +93,8 @@ export const UserProvider = ({ children }) => {
   const [notifications, setNotifications] = useState([]);
   const [notifOpen, setNotifOpen] = useState(false);
   const [fridayOpen, setFridayOpen] = useState(false);
+  const [userLocation, setUserLocationState] = useState("");
+  const [locatingUser, setLocatingUser] = useState(false);
   const [fridayPrompt, setFridayPrompt] = useState("");
   const [toast, setToast] = useState(null);
   const seenNotifIdsRef = useRef(new Set());
@@ -624,6 +626,92 @@ export const UserProvider = ({ children }) => {
     [favoriteIds, user, updateUserProfile, showToast]
   );
 
+  const setUserLocation = useCallback(
+    (city) => {
+      const cleaned = typeof city === "string" && city !== "All Cities" ? city.trim() : "";
+      setUserLocationState(cleaned);
+      if (user?.uid && typeof window !== "undefined") {
+        try {
+          if (cleaned) {
+            window.localStorage.setItem(`dc_user_location_${user.uid}`, cleaned);
+          } else {
+            window.localStorage.removeItem(`dc_user_location_${user.uid}`);
+          }
+        } catch {
+          // Ignore storage errors
+        }
+      }
+    },
+    [user?.uid]
+  );
+
+  const detectUserLocation = useCallback(
+    ({ silent = false } = {}) => {
+      if (typeof navigator === "undefined" || !navigator.geolocation) {
+        if (!silent) {
+          showToast("Location detection is not supported in this browser.", "info");
+        }
+        return;
+      }
+      setLocatingUser(true);
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const { latitude, longitude } = position.coords;
+          let closest = CITY_COORDINATES[0];
+          let minDist = Infinity;
+          for (const item of CITY_COORDINATES) {
+            const d = Math.hypot(item.lat - latitude, item.lng - longitude);
+            if (d < minDist) {
+              minDist = d;
+              closest = item;
+            }
+          }
+          setUserLocation(closest.city);
+          setLocatingUser(false);
+          if (!silent) {
+            showToast(`Your location set to ${closest.city}`, "success");
+          }
+        },
+        () => {
+          setLocatingUser(false);
+          if (!silent) {
+            showToast("Could not access GPS — pick your city from the search bar.", "info");
+          }
+        },
+        { enableHighAccuracy: false, timeout: 6000 }
+      );
+    },
+    [setUserLocation, showToast]
+  );
+
+  // Restore saved patient location after login (or auto-detect silently if geolocation is already granted)
+  useEffect(() => {
+    if (!user?.uid) {
+      setUserLocationState("");
+      return;
+    }
+    let saved = "";
+    try {
+      saved = window.localStorage.getItem(`dc_user_location_${user.uid}`) || "";
+    } catch {
+      saved = "";
+    }
+    if (saved) {
+      setUserLocationState(saved);
+      return;
+    }
+    if (typeof navigator !== "undefined" && navigator.permissions?.query) {
+      navigator.permissions
+        .query({ name: "geolocation" })
+        .then((perm) => {
+          if (perm.state === "granted") {
+            detectUserLocation({ silent: true });
+          }
+        })
+        .catch(() => {});
+    }
+  }, [user?.uid, detectUserLocation]);
+
   const openFridayWithPrompt = useCallback((prompt = "") => {
     setFridayPrompt(prompt);
     setFridayOpen(true);
@@ -659,6 +747,10 @@ export const UserProvider = ({ children }) => {
     updateUserProfile,
     favoriteIds,
     toggleFavoriteDoctor,
+    userLocation,
+    setUserLocation,
+    locatingUser,
+    detectUserLocation,
     fridayOpen,
     setFridayOpen,
     fridayPrompt,
